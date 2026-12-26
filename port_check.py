@@ -16,6 +16,10 @@ except ValueError:
     print("Port must be a number")
     sys.exit(1)
 
+if port < 1 or port > 65535:
+    print("Port must be between 1 and 65535")
+    sys.exit(1)
+
 # TODO 2: สร้าง socket แบบ TCP (AF_INET, SOCK_STREAM)
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
