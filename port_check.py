@@ -9,13 +9,23 @@ Only scan your own machines or labs you are allowed to test.
 import socket
 
 # TODO 1: รับ IP และ port จากผู้ใช้ (input() หรือ sys.argv)
+ip = input("Target IP: ")
+port = int(input("Port: "))
 
 # TODO 2: สร้าง socket แบบ TCP (AF_INET, SOCK_STREAM)
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
 # TODO 3: settimeout(1) กันไม่ให้ค้าง
+s.settimeout(1)
 
 # TODO 4: connect_ex((ip, port)) -> 0 = open, ค่าอื่น = closed
+result = s.connect_ex((ip, port))
+if result == 0:
+    print(f"Port {port} is OPEN")
+else:
+    print(f"Port {port} is CLOSED")
 
 # TODO 5: close() socket
+s.close()
 
 # BONUS: try/except รับกรณีพิมพ์ port ไม่ใช่ตัวเลข หรือ IP ผิด
