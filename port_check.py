@@ -1,0 +1,21 @@
+"""
+port_check.py - Check whether a single TCP port is open or closed.
+port_check.py - เช็กว่า TCP port เดียวเปิดหรือปิด
+
+Only scan your own machines or labs you are allowed to test.
+ใช้กับเครื่องของตัวเองหรือ lab ที่ได้รับอนุญาตเท่านั้น
+"""
+
+import socket
+
+# TODO 1: รับ IP และ port จากผู้ใช้ (input() หรือ sys.argv)
+
+# TODO 2: สร้าง socket แบบ TCP (AF_INET, SOCK_STREAM)
+
+# TODO 3: settimeout(1) กันไม่ให้ค้าง
+
+# TODO 4: connect_ex((ip, port)) -> 0 = open, ค่าอื่น = closed
+
+# TODO 5: close() socket
+
+# BONUS: try/except รับกรณีพิมพ์ port ไม่ใช่ตัวเลข หรือ IP ผิด
