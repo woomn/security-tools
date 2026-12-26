@@ -7,10 +7,14 @@ Only scan your own machines or labs you are allowed to test.
 """
 
 import socket
-
+import sys
 # TODO 1: รับ IP และ port จากผู้ใช้ (input() หรือ sys.argv)
 ip = input("Target IP: ")
-port = int(input("Port: "))
+try:
+    port = int(input("Port: "))
+except ValueError:
+    print("Port must be a number")
+    sys.exit(1)
 
 # TODO 2: สร้าง socket แบบ TCP (AF_INET, SOCK_STREAM)
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -27,5 +31,4 @@ else:
 
 # TODO 5: close() socket
 s.close()
-
 # BONUS: try/except รับกรณีพิมพ์ port ไม่ใช่ตัวเลข หรือ IP ผิด
